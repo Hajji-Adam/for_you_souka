@@ -1,0 +1,168 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body, html {
+  height: 100%;
+  font-family: 'Georgia', serif;
+  background: linear-gradient(135deg, #e0d4b7, #f8f3e7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  max-width: 700px;
+  width: 90vw;
+  margin: 0 auto;
+}
+
+.book {
+  display: flex;
+  background: white;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+  border-radius: 8px;
+  overflow: hidden;
+  user-select: none;
+  transition: opacity 0.3s ease;
+  margin: 0 auto;
+}
+
+.page {
+  flex: 1;
+  padding: 30px;
+  min-height: 450px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.left-page {
+  border-right: 2px solid #ddd;
+  background: #fafafa;
+}
+
+.left-page img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.right-page {
+  background: #ffffff;
+}
+
+.right-page p {
+  font-size: 1.4em;
+  color: #333;
+  font-style: italic;
+  white-space: pre-wrap;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.controls {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+}
+
+button, #musicToggle {
+  background: #f7f4e9;
+  border: 2px solid #999;
+  padding: 12px 20px;
+  font-size: 1em;
+  cursor: pointer;
+  border-radius: 25px;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  min-width: 44px;
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+button:hover, #musicToggle:hover {
+  background: #e2ddc3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+#musicToggle {
+  font-size: 1.5em;
+  border: none;
+  background: transparent;
+  padding: 8px;
+  border-radius: 50%;
+}
+
+#musicToggle:hover {
+  background: #f0f0f0;
+}
+
+/* Responsive for tablets and phones */
+@media (max-width: 750px) {
+  body, html {
+    align-items: flex-start;
+    min-height: 100vh;
+    height: auto;
+    overflow-y: auto;
+  }
+
+  .container {
+    max-width: 100vw;
+    width: 100vw;
+    padding: 0;
+  }
+
+  .book {
+    flex-direction: column;
+    min-width: 0;
+    width: 98vw;
+    min-height: 0;
+    margin: 0 auto;
+    box-shadow: none;
+    border-radius: 0;
+  }
+
+  .page {
+    min-height: 160px;
+    padding: 12px 5vw;
+    flex-direction: column;
+  }
+
+  .left-page {
+    border-right: none;
+    border-bottom: 2px solid #ddd;
+    background: #fafafa;
+  }
+
+  .left-page img {
+    max-width: 90vw;
+    max-height: 45vw;
+    border-radius: 3vw;
+  }
+
+  .right-page p {
+    font-size: 1.05em;
+    line-height: 1.5;
+    padding: 12px 0;
+    word-break: break-word;
+  }
+
+  .controls {
+    margin-top: 12px;
+    flex-direction: row;
+    padding-bottom: 15px;
+    font-size: 1em;
+    gap: 6px;
+  }
+}
